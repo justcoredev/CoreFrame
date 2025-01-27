@@ -2,9 +2,7 @@
 
 #include <iostream>
 
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-
+#include "GLM.hpp"
 #include "GL.hpp"
 
 class Shader;

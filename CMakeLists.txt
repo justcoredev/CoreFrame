@@ -22,6 +22,7 @@ include_directories(src/static)
 include_directories(src/legacy)
 include_directories(src/light)
 include_directories(third_party)
+include_directories(third_party)
 
 # Source files
 file(GLOB_RECURSE SOURCES

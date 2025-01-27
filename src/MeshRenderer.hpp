@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include <glm/glm.hpp>
+#include "GLM.hpp"
 #include "GL.hpp"
 #include "Mesh.hpp"
 

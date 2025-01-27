@@ -1,5 +1,5 @@
 #pragma once
-#include <glm/glm.hpp>
+#include "GLM.hpp"
 #include "Shader.hpp"
 #include "Texture2D.hpp"
 
