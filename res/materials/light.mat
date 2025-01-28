@@ -1,0 +1,8 @@
+{
+    "vertexShader": "shaders/basic.vert",
+    "fragmentShader": "shaders/basicEmission.frag",
+    "baseColor": {"r": 1, "g": 1, "b": 1},
+    "diffuseTexture": "",
+    "specularTexture": "",
+    "shininess": 0
+}

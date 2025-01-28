@@ -15,6 +15,12 @@ struct DirectionalLight{
 };
 uniform DirectionalLight directionalLight;
 
+struct PointLight{
+    vec3 color;
+    vec3 position;
+};
+uniform PointLight pointLight;
+
 out vec4 FragColor;
 
 in vec3 FragPos;  
@@ -26,13 +32,22 @@ uniform vec3 cameraPos;
 void main()
 {
     vec3 norm = normalize(Normal);
-    vec3 lightDir = normalize(directionalLight.direction);
+    vec3 directionalLightDir = normalize(directionalLight.direction);
+    vec3 pointLightDir = normalize(FragPos - pointLight.position);
     vec3 viewDir = normalize(FragPos - cameraPos);
 
     vec3 ambient = vec3(texture2D(material.diffuse, TexCoords)) * material.ambient;
-    vec3 diffuse = vec3(texture2D(material.diffuse, TexCoords)) * vec3(max(0, -dot(norm, lightDir)));
-    vec3 specular = vec3(texture2D(material.specular, TexCoords)) * vec3(pow(max(0, dot(viewDir, reflect(-lightDir, norm))), material.shininess));
 
-    vec3 final = (ambient + (diffuse + specular) * directionalLight.color) * material.baseColor;
+    vec3 diffuse = vec3(texture2D(material.diffuse, TexCoords)) * (
+        vec3(max(0, -dot(norm, directionalLightDir))) * directionalLight.color +
+        vec3(max(0, -dot(norm, pointLightDir))) * pointLight.color
+    );
+
+    vec3 specular = vec3(texture2D(material.specular, TexCoords)) * (
+        vec3(pow(max(0, dot(viewDir, reflect(-directionalLightDir, norm))), material.shininess)) * directionalLight.color +
+        vec3(pow(max(0, dot(viewDir, reflect(-pointLightDir, norm))), material.shininess)) * pointLight.color
+    );
+
+    vec3 final = (ambient + diffuse + specular) * material.baseColor;
     FragColor = vec4(final, 1.0f);
 } 

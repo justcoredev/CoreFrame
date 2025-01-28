@@ -114,20 +114,28 @@ int main() {
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     Material cubeMaterial = Material("materials/container.mat");
+    Material lightCubeMaterial = Material("materials/light.mat");
 
     Mesh cubeMesh = Mesh(vertices, indices);
     MeshRenderer cube = MeshRenderer(cubeMesh);
+    MeshRenderer light = MeshRenderer(cubeMesh);
 
     while(!glfwWindowShouldClose(Window::window)) {
         handleInput(Window::window);
         player.update();
 
-        glClearColor(0.192f/2, 0.301f/2, 0.475f/2, 1.0f);
+        glClearColor(GlobalLight::getClearColor().r, GlobalLight::getClearColor().g, GlobalLight::getClearColor().b, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // cube setup
+        // light setup
+        glm::vec3 lightPos = {0, 2, 2};
+        light.draw(lightCubeMaterial.shader, GL_TRIANGLES, lightPos, {0, 0, 0}, {0.25f, 0.25f, 0.25f});
+
+        // cubes setup
         cubeMaterial.shader.setVec3("directionalLight.direction", {0, -1, -1});
         cubeMaterial.shader.setVec3("directionalLight.color", {1, 1, 1});
+        cubeMaterial.shader.setVec3("pointLight.position", lightPos);
+        cubeMaterial.shader.setVec3("pointLight.color", {1, 1, 1});
 
         cube.draw(cubeMaterial.shader, GL_TRIANGLES, {0, 0, 0}, {0, 0, 0}, {1, 1, 1});
         cube.draw(cubeMaterial.shader, GL_TRIANGLES, {-3, 2, 0.5f}, {15, 30, 45}, {1, 1, 1});

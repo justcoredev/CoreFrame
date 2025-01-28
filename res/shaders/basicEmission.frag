@@ -1,10 +1,17 @@
 #version 330 core
 
-out vec4 fragColor;
+struct Material{
+    vec3 baseColor;
+    // vec3 ambient; // Do not need all of this for the emission
+    // sampler2D diffuse;
+    // sampler2D specular;
+    // float shininess;
+};
+uniform Material material;
 
-uniform vec4 color;
+out vec4 fragColor;
 
 void main()
 {
-    fragColor = color;
+    fragColor = vec4(material.baseColor, 1.0f);
 } 
