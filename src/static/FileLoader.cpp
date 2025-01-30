@@ -28,6 +28,7 @@ std::string FileLoader::loadText(const std::string cpath){
 
 Image FileLoader::loadImage(const std::string cpath){
     std::string path = "res/" + cpath;
+    std::cout << "Opening file: " << path << std::endl;
     int width, height, channels;
     stbi_set_flip_vertically_on_load(true); 
     unsigned char* data = stbi_load(path.c_str(), &width, &height, &channels, 0);

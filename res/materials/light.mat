@@ -4,5 +4,6 @@
     "baseColor": {"r": 1, "g": 1, "b": 1},
     "diffuseTexture": "",
     "specularTexture": "",
+    "normalTexture": "",
     "shininess": 0
 }

@@ -29,12 +29,17 @@ target_include_directories(imgui PUBLIC third_party/imgui third_party/imgui/back
 
 
 include_directories(src)
+include_directories(src/rendering)
 include_directories(src/graphics_types)
 include_directories(src/static)
 include_directories(src/legacy)
 include_directories(src/light)
+
 include_directories(third_party)
-include_directories(third_party)
+include_directories(
+    third_party/imgui
+    third_party/imgui/backends
+)
 
 # Source files
 file(GLOB_RECURSE SOURCES
@@ -45,6 +50,7 @@ file(GLOB_RECURSE SOURCES
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 # Link libraries
+target_link_libraries(${PROJECT_NAME} PRIVATE imgui)
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw glad)
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 

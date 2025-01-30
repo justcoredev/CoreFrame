@@ -9,6 +9,7 @@ struct Material{
     glm::vec3 ambient;
     Texture2D diffuse;
     Texture2D specular;
+    Texture2D normal;
     float shininess;
     Material();
     Material(const std::string path);

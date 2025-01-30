@@ -3,6 +3,7 @@
 #include "GLM.hpp"
 #include "GL.hpp"
 #include "Mesh.hpp"
+#include "Shader.hpp"
 
 class Shader;
 

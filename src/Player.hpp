@@ -9,6 +9,8 @@ public:
 
     float walkingSpeed = 3.0f;
     float mouseSensitivity = 0.1f;
+    bool isMouseLocked = true;
+    bool firstMouse = true;
 
     Camera* camera;
 
@@ -22,5 +24,4 @@ public:
 private:
     float lastMouseX;
     float lastMouseY;
-    bool firstMouse = true;
 };

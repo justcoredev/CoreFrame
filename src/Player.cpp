@@ -22,6 +22,8 @@ void Player::move(glm::vec3 dir){
 }
 
 void Player::onMousePositionChange(double xpos, double ypos){
+    if(!isMouseLocked) return;
+
     if(firstMouse){
         lastMouseX = xpos;
         lastMouseY = ypos;

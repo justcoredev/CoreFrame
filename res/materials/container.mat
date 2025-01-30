@@ -2,7 +2,8 @@
     "vertexShader": "shaders/basic.vert",
     "fragmentShader": "shaders/basicTextured.frag",
     "baseColor": {"r": 1, "g": 1, "b": 1},
-    "diffuseTexture": "images/container2.png",
+    "diffuseTexture": "images/container2_diffuse.png",
     "specularTexture": "images/container2_specular.png",
+    "normalTexture": "images/container2_normal.png",
     "shininess": 32
 }

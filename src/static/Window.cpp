@@ -31,6 +31,11 @@ void Window::init(){
     } 
 }
 
+void Window::terminate(){
+    glfwDestroyWindow(window);
+    glfwTerminate();
+}
+
 void Window::mouseCallback(GLFWwindow* window, double xpos, double ypos){
     Game::player->onMousePositionChange(xpos, ypos);
 }

@@ -2,78 +2,27 @@
 #include <cmath>
 #include <vector>
 
-#include "GLM.hpp"
-
 #include "Window.hpp"
+#include "Rendering.hpp"
+#include "Input.hpp"
 #include "Time.hpp"
-#include "FileLoader.hpp"
-#include "Shader.hpp"
-#include "Texture2D.hpp"
 #include "Player.hpp"
-#include "MeshRenderer.hpp"
-#include "Debug.hpp"
-#include "GlobalLight.hpp"
-
-#include"Material.hpp"
-
-std::vector<float> vertices = { // aPos, aNorm, aTexCoords
-    // Front face
-    -0.5f, -0.5f,  0.5f,    0,  0,  1,    0.0f, 0.0f,
-     0.5f, -0.5f,  0.5f,    0,  0,  1,    1.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,    0,  0,  1,    1.0f, 1.0f,
-    -0.5f,  0.5f,  0.5f,    0,  0,  1,    0.0f, 1.0f,
-
-    // Back face
-    -0.5f, -0.5f, -0.5f,    0,  0, -1,    1.0f, 0.0f,
-     0.5f, -0.5f, -0.5f,    0,  0, -1,    0.0f, 0.0f,
-     0.5f,  0.5f, -0.5f,    0,  0, -1,    0.0f, 1.0f,
-    -0.5f,  0.5f, -0.5f,    0,  0, -1,    1.0f, 1.0f,
-
-    // Left face
-    -0.5f, -0.5f, -0.5f,   -1,  0,  0,    0.0f, 0.0f,
-    -0.5f, -0.5f,  0.5f,   -1,  0,  0,    1.0f, 0.0f,
-    -0.5f,  0.5f,  0.5f,   -1,  0,  0,    1.0f, 1.0f,
-    -0.5f,  0.5f, -0.5f,   -1,  0,  0,    0.0f, 1.0f,
-
-    // Right face
-     0.5f, -0.5f, -0.5f,    1,  0,  0,    1.0f, 0.0f,
-     0.5f, -0.5f,  0.5f,    1,  0,  0,    0.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,    1,  0,  0,    0.0f, 1.0f,
-     0.5f,  0.5f, -0.5f,    1,  0,  0,    1.0f, 1.0f,
-
-    // Top face
-    -0.5f,  0.5f, -0.5f,    0,  1,  0,    0.0f, 1.0f,
-    -0.5f,  0.5f,  0.5f,    0,  1,  0,    0.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,    0,  1,  0,    1.0f, 0.0f,
-     0.5f,  0.5f, -0.5f,    0,  1,  0,    1.0f, 1.0f,
-
-    // Bottom face
-    -0.5f, -0.5f, -0.5f,    0, -1,  0,    0.0f, 0.0f,
-    -0.5f, -0.5f,  0.5f,    0, -1,  0,    0.0f, 1.0f,
-     0.5f, -0.5f,  0.5f,    0, -1,  0,    1.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,    0, -1,  0,    1.0f, 0.0f
-};
-
-std::vector<unsigned int> indices = {
-    // Front face
-    0, 1, 2, 2, 3, 0,
-    // Back face
-    4, 5, 6, 6, 7, 4,
-    // Left face
-    8, 9, 10, 10, 11, 8,
-    // Right face
-    12, 13, 14, 14, 15, 12,
-    // Top face
-    16, 17, 18, 18, 19, 16,
-    // Bottom face
-    20, 21, 22, 22, 23, 20
-};
 
 Player player = Player({0, 0, 3}, {-90, 0, 0});
 
 void handleInput(GLFWwindow* window) {
-    if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS){ // Quit
-        glfwSetWindowShouldClose(window, true);
+    // Cursor mode
+
+    if(Input::getKeyDown(GLFW_KEY_ESCAPE)){
+        if(!player.isMouseLocked){
+            glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED); 
+            player.isMouseLocked = true;
+            player.firstMouse = true;
+        }
+        else{
+            glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL); 
+            player.isMouseLocked = false;
+        }
     }
 
     // Fly Camera controls
@@ -105,51 +54,20 @@ void handleInput(GLFWwindow* window) {
 
 int main() {
     Window::init();
-
-    srand(0);
-
-    glViewport(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-    glEnable(GL_DEPTH_TEST);  
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-    Material cubeMaterial = Material("materials/container.mat");
-    Material lightCubeMaterial = Material("materials/light.mat");
-
-    Mesh cubeMesh = Mesh(vertices, indices);
-    MeshRenderer cube = MeshRenderer(cubeMesh);
-    MeshRenderer light = MeshRenderer(cubeMesh);
+    Rendering::init();
 
     while(!glfwWindowShouldClose(Window::window)) {
         handleInput(Window::window);
         player.update();
 
-        glClearColor(GlobalLight::getClearColor().r, GlobalLight::getClearColor().g, GlobalLight::getClearColor().b, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-        // light setup
-        glm::vec3 lightPos = {0, 2, 2};
-        light.draw(lightCubeMaterial.shader, GL_TRIANGLES, lightPos, {0, 0, 0}, {0.25f, 0.25f, 0.25f});
-
-        // cubes setup
-        cubeMaterial.shader.setVec3("directionalLight.direction", {0, -1, -1});
-        cubeMaterial.shader.setVec3("directionalLight.color", {1, 1, 1});
-        cubeMaterial.shader.setVec3("pointLight.position", lightPos);
-        cubeMaterial.shader.setVec3("pointLight.color", {1, 1, 1});
-
-        cube.draw(cubeMaterial.shader, GL_TRIANGLES, {0, 0, 0}, {0, 0, 0}, {1, 1, 1});
-        cube.draw(cubeMaterial.shader, GL_TRIANGLES, {-3, 2, 0.5f}, {15, 30, 45}, {1, 1, 1});
-        cube.draw(cubeMaterial.shader, GL_TRIANGLES, {1, 2.5f, -2}, {45, 30, -45}, {1, 1, 1});
-        
-        // debug
-        Debug::drawHorizontalGrid();
+        Rendering::renderWorld();
+        Rendering::renderGUI();
 
         glfwSwapBuffers(Window::window);
         glfwPollEvents();
 
         Time::tick();
     }
-
-    glfwTerminate();
+    Rendering::clear();
     return 0;
 }

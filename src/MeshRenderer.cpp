@@ -1,8 +1,6 @@
 #include "MeshRenderer.hpp"
 
-#include "GL.hpp"
 #include "Game.hpp"
-#include "Shader.hpp"
 
 MeshRenderer::MeshRenderer(Mesh mesh){
     this->mesh = mesh;

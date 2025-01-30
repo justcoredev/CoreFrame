@@ -9,6 +9,7 @@ Material::Material(){
     ambient = GlobalLight::ambientColor;
     diffuse = Texture2D();
     specular = Texture2D();
+    normal = Texture2D();
     shininess = 0;
 }
 
@@ -26,8 +27,10 @@ Material::Material(const std::string path){
     // Textures setup
     std::string diffuseTexPath = j["diffuseTexture"].get<std::string>();
     std::string specularTexPath = j["specularTexture"].get<std::string>();
+    std::string normalTexPath = j["normalTexture"].get<std::string>();
     if(diffuseTexPath != "") diffuse = Texture2D(j["diffuseTexture"].get<std::string>());
     if(specularTexPath != "") specular = Texture2D(j["specularTexture"].get<std::string>());
+    if(normalTexPath != "") normal = Texture2D(j["normalTexture"].get<std::string>());
     
     if(diffuseTexPath != ""){
         shader.setInt("material.diffuse", 0);
@@ -37,6 +40,11 @@ Material::Material(const std::string path){
     if(specularTexPath != ""){
         shader.setInt("material.specular", 1);
         specular.bind(1);
+    }
+
+    if(normalTexPath != ""){
+        shader.setInt("material.normal", 2);
+        normal.bind(2);
     }
 
     // Everything-else setup

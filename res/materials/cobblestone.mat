@@ -1,0 +1,8 @@
+{
+    "vertexShader": "shaders/basic.vert",
+    "fragmentShader": "shaders/basicTextured.frag",
+    "baseColor": {"r": 1, "g": 1, "b": 1},
+    "diffuseTexture": "images/cobblestone.png",
+    "specularTexture": "images/cobblestone_specular.png",
+    "shininess": 16
+}
