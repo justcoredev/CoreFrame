@@ -9,7 +9,7 @@
 - Materials (base, specular textures)
 - JSON files importing
 
-<img src="old_screenshot.webp" alt="3D Game Engine Screenshot" width="400">
+<img src="screenshot.webp" alt="3D Game Engine Screenshot" width="400">
 
 **TODO:**
 
